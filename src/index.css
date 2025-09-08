@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Final Brand Colors - Dark Theme Base */
+    --background: 0 0% 0%; /* Pure Black #000000 */
+    --foreground: 0 0% 100%; /* White #FFFFFF */
+
+    --card: 0 0% 100%; /* Pure White #FFFFFF */
+    --card-foreground: 0 0% 16%; /* Dark Charcoal #262626 */
+    --card-border: 0 0% 90%; /* Light Gray #E5E5E5 */
+    --card-image-border: 0 0% 94%; /* #F0F0F0 */
+
+    --popover: 0 0% 15%; /* Dark Charcoal #262626 */
+    --popover-foreground: 0 0% 100%; /* White #FFFFFF */
+
+    /* Royal Crunch Brand Colors - Orange Focused */
+    --primary: 31 100% 50%; /* Bright Orange #FF8201 */
+    --primary-foreground: 0 0% 100%; /* White #FFFFFF */
+
+    --secondary: 32 100% 52%; /* Funky Orange Variant #FF880A */
+    --secondary-foreground: 0 0% 100%; /* White #FFFFFF */
+
+    --accent: 30 100% 50%; /* Warm Orange #FF7F02 */
+    --accent-foreground: 0 0% 100%; /* White #FFFFFF */
+
+    /* Neutral Grays */
+    --muted: 0 0% 15%; /* Dark Charcoal #262626 */
+    --muted-foreground: 0 0% 77%; /* Light Gray #C5C5C5 */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 56%; /* Medium Gray #8F8F8F */
+    --input: 0 0% 15%; /* Dark Charcoal #262626 */
+    --ring: 31 100% 50%; /* Bright Orange #FF8201 */
+
+    /* Royal Crunch Custom Colors */
+    --royal-gold: 31 100% 50%; /* Bright Orange #FF8201 */
+    --golden-brown: 32 100% 52%; /* Funky Orange Variant #FF880A */
+    --fiery-orange: 30 100% 50%; /* Warm Orange #FF7F02 */
+    --gradient-pink: 32 100% 52%; /* Funky Orange Variant #FF880A */
+    --gradient-yellow: 31 100% 50%; /* Bright Orange #FF8201 */
+
+    /* Brand Specific Grays */
+    --light-gray: 0 0% 77%; /* Light Gray #C5C5C5 */
+    --medium-gray: 0 0% 56%; /* Medium Gray #8F8F8F */
+    --soft-gray: 0 0% 69%; /* Soft Gray #B0B0B0 */
+    --pale-gray: 0 0% 85%; /* Pale Gray #D9D9D9 */
+
+    /* Brand Gradients using exact orange variations */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-funky: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --gradient-cta: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+
+    /* Shadows & Effects using brand colors */
+    --shadow-funky: 0 20px 50px -10px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 30px hsl(var(--secondary) / 0.4);
+    --shadow-float: 0 10px 25px -5px hsl(var(--accent) / 0.2);
+
+    --radius: 0.5rem; /* 8px for cards */
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode - same colors for consistency */
+  .light {
+    --background: 0 0% 0%; /* Pure Black #000000 */
+    --foreground: 0 0% 100%; /* White #FFFFFF */
+
+    --card: 0 0% 100%; /* Pure White #FFFFFF */
+    --card-foreground: 0 0% 16%; /* Dark Charcoal #262626 */
+    --card-border: 0 0% 90%; /* Light Gray #E5E5E5 */
+    --card-image-border: 0 0% 94%; /* #F0F0F0 */
+
+    --popover: 0 0% 15%; /* Dark Charcoal #262626 */
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 31 100% 50%; /* Bright Orange #FF8201 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 32 100% 52%; /* Funky Orange Variant #FF880A */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 30 100% 50%; /* Warm Orange #FF7F02 */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%; /* Dark Charcoal #262626 */
+    --muted-foreground: 0 0% 77%; /* Light Gray #C5C5C5 */
+
+    --destructive: 0 62% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 56%; /* Medium Gray #8F8F8F */
+    --input: 0 0% 15%; /* Dark Charcoal #262626 */
+    --ring: 31 100% 50%; /* Bright Orange #FF8201 */
+    
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 31 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 56%;
+    --sidebar-ring: 31 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Funky Typography */
+  .funky-heading {
+    @apply font-black text-transparent bg-clip-text;
+    background-image: var(--gradient-hero);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  .funky-text {
+    @apply font-bold text-transparent bg-clip-text;
+    background-image: var(--gradient-cta);
+  }
+
+  /* Funky Elements */
+  .funky-card {
+    @apply relative overflow-hidden rounded-3xl;
+    background: var(--gradient-funky);
+    box-shadow: var(--shadow-funky);
+    transform: perspective(1000px) rotateX(2deg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .funky-card:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .funky-button {
+    @apply relative overflow-hidden rounded-full px-8 py-4 font-black text-lg;
+    background: var(--gradient-cta);
+    box-shadow: var(--shadow-float);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .funky-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .funky-button:active {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(2deg); }
+    50% { transform: translateY(-10px) rotate(0deg); }
+    75% { transform: translateY(-15px) rotate(-2deg); }
+  }
+
+  .float-animation {
+    animation: float 40s ease-in-out infinite;
+  }
+
+  .float-delayed {
+    animation: float 40s ease-in-out infinite;
+    animation-delay: 13s;
+  }
+
+  .float-delayed-2 {
+    animation: float 40s ease-in-out infinite;
+    animation-delay: 26s;
+  }
+
+  /* Enhanced Animations */
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(50px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  /* Funky Shapes */
+  .funky-blob {
+    @apply absolute rounded-full opacity-20;
+    background: var(--gradient-accent);
+    filter: blur(20px);
+  }
+}
